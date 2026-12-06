@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1018">
+  <title>MR. JACK // LEADS CRM</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="login-screen" id="loginScreen" aria-labelledby="loginTitle">
+      <form class="login-card" id="loginForm">
+        <p class="eyebrow">MR. JACK // LEADS CRM</p>
+        <h1 id="loginTitle">Вхід до CRM</h1>
+        <p class="muted">Введіть пароль, щоб відкрити базу лідів.</p>
+        <label for="password">Пароль</label>
+        <input id="password" type="password" inputmode="numeric" autocomplete="current-password" required>
+        <p class="login-error" id="loginError" role="alert" hidden>Невірний пароль.</p>
+        <button class="button button-primary login-submit" type="submit">Увійти</button>
+      </form>
+    </section>
+
+    <section class="crm" id="crm" hidden>
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="MR. JACK Leads CRM">MR. JACK <span>// LEADS CRM</span></a>
+        <div class="refresh-widget" aria-live="polite">
+          <span id="refreshCountdown">🔄 Автооновлення бази через: 30:00</span>
+          <button class="button button-small" id="refreshNow" type="button">Оновити зараз</button>
+        </div>
+        <div class="manager-tools">
+          <label class="sr-only" for="managerName">Ім'я менеджера</label>
+          <input id="managerName" type="text" placeholder="Ім'я менеджера" autocomplete="name">
+          <button class="button button-small" id="openPitch" type="button">📋 Скрипт дзвінка (Спіч)</button>
+          <span class="processed-count" id="processedCount">Оброблено: 0</span>
+        </div>
+      </header>
+
+      <section class="content">
+        <section class="intro">
+          <div>
+            <p class="eyebrow">ДНІПРО · АКТУАЛЬНА БАЗА</p>
+            <h1>Ліди для вашого бізнесу</h1>
+          </div>
+          <p class="muted" id="leadCount" aria-live="polite">Завантаження бази…</p>
+        </section>
+
+        <section class="toolbar" aria-label="Фільтри лідів">
+          <button class="button hot-filter" id="hotFilter" type="button" aria-pressed="false">🔥 Без сайту (Гарячі ліди)</button>
+          <label class="sr-only" for="categoryFilter">Всі сфери</label>
+          <select id="categoryFilter">
+            <option value="">Всі сфери</option>
+          </select>
+          <label class="sr-only" for="statusFilter">Фільтр за статусом</label>
+          <select id="statusFilter">
+            <option value="">Всі статуси</option>
+            <option>Не дзвонив</option>
+            <option>Передзвонити</option>
+            <option>🔥 Гарячий лід</option>
+            <option>Відмова</option>
+          </select>
+          <label class="sr-only" for="searchInput">Пошук лідів</label>
+          <input id="searchInput" type="search" placeholder="Пошук за назвою, телефоном чи адресою…">
+        </section>
+
+        <p class="notice" id="notice" role="status" hidden></p>
+        <section class="lead-grid" id="leadList" aria-live="polite"></section>
+        <button class="button button-more" id="showMore" type="button" hidden>Показати ще</button>
+      </section>
+    </section>
+
+    <dialog class="pitch-dialog" id="pitchDialog" aria-labelledby="pitchTitle">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="Закрити" type="submit">×</button>
+      </form>
+      <p class="eyebrow">КОРОТКИЙ ДЗВІНОК · 30 СЕКУНД</p>
+      <h2 id="pitchTitle">Скрипт дзвінка</h2>
+      <p>«Добрий день! Мене звати <span id="pitchManager">[ім’я]</span>. Допомагаємо бізнесам у Дніпрі залучати більше клієнтів завдяки зручним сайтам. Побачив вашу компанію на Google Maps і хотів запитати: чи розглядаєте ви створення або оновлення сайту? Можу надіслати приклад і коротко розповісти, що підійде саме для вашої сфери. Куди зручно надіслати?»</p>
+      <a class="portfolio-link" href="https://t.me/MrJackq" target="_blank" rel="noopener noreferrer">Портфоліо та зв’язок: Telegram @MrJackq</a>
+    </dialog>
+  </main>
+</body>
+</html>
